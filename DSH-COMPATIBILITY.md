@@ -10,10 +10,10 @@ dsh bundle against the DSH releases listed in `dsh.compatibility.dshReleases`.
 | Item | Value |
 |---|---|
 | Host | Windows 11 (x64), build 19045 |
-| Node.js | v24.17.0 |
-| npm | 11.13.0 |
+| Node.js | v24.17.0 (earlier rounds) · v24.22.3 (rounds of 2026-12-02) |
+| npm | 11.13.0 (earlier rounds) · 11.19.1 (rounds of 2026-12-02) |
 | pnpm | 11.21.0 |
-| Test date | 2026-09-25 (headless rounds) · 2026-09-29 (live-field round) · 2026-10-05 (headless round for 0.2.1-alpha.1) · 2026-10-09 (headless round for 0.9.2 on 0.2.1-alpha.2) · 2026-10-18 (headless gate round for 0.9.3 on 0.2.1-rc.1 and 0.2.1-rc.2) · 2026-10-24 (headless gate round for 0.9.5 on 0.2.1-rc.3) · 2026-10-27 (headless gate round for 0.9.6 on 0.2.1-rc.4) · 2026-10-31 (headless gate round for 0.9.7 on 0.2.1-rc.5 and 0.2.2-alpha.2) · 2026-11-05 (headless gate round for 0.9.8 on 0.2.2-rc.1 and 0.2.2-alpha.3) · 2026-11-14 (headless gate round for 0.9.9 on 0.2.2-rc.3) · 2026-11-19 (headless round for 0.9.9 on 0.2.2-rc.5) |
+| Test date | 2026-09-25 (headless rounds) · 2026-09-29 (live-field round) · 2026-10-05 (headless round for 0.2.1-alpha.1) · 2026-10-09 (headless round for 0.9.2 on 0.2.1-alpha.2) · 2026-10-18 (headless gate round for 0.9.3 on 0.2.1-rc.1 and 0.2.1-rc.2) · 2026-10-24 (headless gate round for 0.9.5 on 0.2.1-rc.3) · 2026-10-27 (headless gate round for 0.9.6 on 0.2.1-rc.4) · 2026-10-31 (headless gate round for 0.9.7 on 0.2.1-rc.5 and 0.2.2-alpha.2) · 2026-11-05 (headless gate round for 0.9.8 on 0.2.2-rc.1 and 0.2.2-alpha.3) · 2026-11-14 (headless gate round for 0.9.9 on 0.2.2-rc.3) · 2026-11-19 (headless round for 0.9.9 on 0.2.2-rc.5) · 2026-12-02 (headless + Web round for 0.9.11 on 0.2.3-alpha.2 and 0.2.3-alpha.3) |
 | Package under test | `dsh-embedded-workbench` 0.9.10 (bundle patch `cordis.patch.yml`, entry id `embedded-workbench`) |
 
 ## Method (one disposable profile per version)
@@ -148,18 +148,43 @@ prompt now lives in a `system/message` surface node. The 0.1.5-alpha.2, 0.1.5-rc
 
 ## Results
 
-The results fall into eleven groups, kept apart on purpose. The first group is the row measured
-for 0.9.10 on dsh 0.2.2-rc.5. The second group is the rows measured for 0.9.9 on dsh 0.2.2-rc.3.
-The third group is the rows measured for 0.9.8 on dsh 0.2.2-rc.1 and 0.2.2-alpha.3. The fourth
-group is the rows measured for 0.9.7 on dsh 0.2.1-rc.5 and 0.2.2-alpha.2. The fifth group is the
-row measured for 0.9.6 on dsh 0.2.1-rc.4. The sixth group is the row measured for 0.9.5 on
-0.2.1-rc.3. The seventh group is the rows measured for 0.9.3 on 0.2.1-rc.2 and 0.2.1-rc.1. The
-eighth group is the row measured for 0.9.2 on 0.2.1-alpha.2. The ninth group is the row
-re-measured in the 2026-10-05 round against the 0.9.1 build, on 0.2.1-alpha.1. The tenth group
-is the rows re-measured in the 2026-09-29 round against the same build. The last group is the
-rows carried over from earlier rounds. A carried-over row is still declared compatible. It was
-produced by an earlier round's procedure, though, and was not re-run against this build, so
-presenting it as newly verified would overstate the evidence.
+The groups are kept apart on purpose and ordered newest first. Each group names the package
+version and the dsh releases that round measured. A carried-over row is still declared
+compatible. It was produced by an earlier round's procedure, though, and was not re-run against
+this build, so presenting it as newly verified would overstate the evidence.
+
+### Measured on `0.2.3-alpha.2` and `0.2.3-alpha.3` (`0.9.11` on 2026-12-02)
+
+| dsh release | install | mount row | skills + locale installed | headless boot | gate entries in session history | second step re-injects | uninstall |
+|---|---|---:|---:|---|---:|---:|---:|
+| 0.2.3-alpha.2 | pass | pass | pass | AUTH-only | not probed (headless round) | not probed | pass (row gone) |
+| 0.2.3-alpha.3 | pass | pass | pass | AUTH-only | not probed (headless round) | not probed | pass (row gone) |
+
+Each release got its own npm prefix and a fresh `DSH_HOME` under one task scratch root, with
+Node.js 24.22.3 and pnpm 11.21.0. This package, its sibling `dsh-logicprobe` 1.4.8 and
+`dsh-model-everything` 0.7.2 were added to one disposable `headless` profile with `file:` from
+their checkouts, and later to a `web` profile for the browser checks. The measured checkout
+printed `0.9.10`; 0.9.11 changes only the version, the compatibility declaration and this
+evidence document, and `lib/` is byte-identical.
+
+A probe mounted the shipped `lib/` against each release's host packages. It discovered the
+bundled skills through `FileSystemSkillProvider`, registered the `embedded-workbench` inspect
+provider, and appended the gate to a pre-step decision. The headless boot with a fake key
+stopped at provider authentication, with no plugin load error.
+
+The Web round listed the plugin on the Plugins page and opened its bundle page. The page
+rendered without a console error or a failed request. The Web-switch interaction itself was
+exercised on the sibling `dsh-logicprobe` install in the same profile, not on this package's
+switch.
+
+`0.2.3-alpha.1` is absent from `dsh.compatibility.dshReleases` on purpose. Its published npm
+package cannot boot: `dsh-app-boot@0.2.3-alpha.1` imports `EntryValidationError` from
+`@deepseek-ai/cordis-plugin-loader`, while `@deepseek-ai/dsh@0.2.3-alpha.1` pins the loader at
+`~1.1.0`, which does not export it. The failure happens before any plugin loads, so the release
+was not measurable and is not claimed.
+
+Gate history remains outside this round's evidence. The probe observed the pre-step decision, not
+the committed session log, so the single-entry and second-step columns stay unprobed here.
 
 ### Measured on `0.2.2-rc.5` (`0.9.10` on 2026-11-19)
 
