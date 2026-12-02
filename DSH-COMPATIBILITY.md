@@ -14,7 +14,7 @@ dsh bundle against the DSH releases listed in `dsh.compatibility.dshReleases`.
 | npm | 11.13.0 (earlier rounds) · 11.19.1 (rounds of 2026-12-02) |
 | pnpm | 11.21.0 |
 | Test date | 2026-09-25 (headless rounds) · 2026-09-29 (live-field round) · 2026-10-05 (headless round for 0.2.1-alpha.1) · 2026-10-09 (headless round for 0.9.2 on 0.2.1-alpha.2) · 2026-10-18 (headless gate round for 0.9.3 on 0.2.1-rc.1 and 0.2.1-rc.2) · 2026-10-24 (headless gate round for 0.9.5 on 0.2.1-rc.3) · 2026-10-27 (headless gate round for 0.9.6 on 0.2.1-rc.4) · 2026-10-31 (headless gate round for 0.9.7 on 0.2.1-rc.5 and 0.2.2-alpha.2) · 2026-11-05 (headless gate round for 0.9.8 on 0.2.2-rc.1 and 0.2.2-alpha.3) · 2026-11-14 (headless gate round for 0.9.9 on 0.2.2-rc.3) · 2026-11-19 (headless round for 0.9.9 on 0.2.2-rc.5) · 2026-12-02 (headless + Web round for 0.9.11 on 0.2.3-alpha.2 and 0.2.3-alpha.3) |
-| Package under test | `dsh-embedded-workbench` 0.9.10 (bundle patch `cordis.patch.yml`, entry id `embedded-workbench`) |
+| Package under test | `dsh-embedded-workbench` 0.9.11 (bundle patch `cordis.patch.yml`, entry id `embedded-workbench`) |
 
 ## Method (one disposable profile per version)
 
