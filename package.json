@@ -1,7 +1,7 @@
 {
     "name": "dsh-embedded-workbench",
-    "version": "0.9.12",
-    "description": "Embedded C/C++ firmware development toolbox 鈥?FreeRTOS, ISR, NVM storage, Keil MDK, ARMCLANG, HardFault, state machines, architecture, LVGL patterns, and claim fact-checking. Ships a native DeepSeek Harness (dsh) bundle that folds a short gate 鈥?the Plan Verification Gate plus a context-budget rule 鈥?into the first model step.",
+    "version": "0.9.13",
+    "description": "Embedded C/C++ firmware development toolbox — FreeRTOS, ISR, NVM storage, Keil MDK, ARMCLANG, HardFault, state machines, architecture, LVGL patterns, and claim fact-checking. Ships a native DeepSeek Harness (dsh) bundle that folds a short gate — the Plan Verification Gate plus a context-budget rule — into the first model step.",
     "type": "module",
     "main": "lib/index.js",
     "types": "lib/types/index.d.ts",
@@ -30,7 +30,7 @@
             "dsh": ">=0.1.0-rc.7"
         },
         "category": "skill",
-        "displayName": "宓屽叆寮忓伐浣滃彴",
+        "displayName": "嵌入式工作台",
         "bundle": {
             "patch": "./cordis.patch.yml"
         },
