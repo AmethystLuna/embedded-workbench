@@ -1,6 +1,6 @@
 {
   "name": "embedded-workbench",
-  "version": "0.9.13",
+  "version": "0.9.14",
   "description": "Embedded C/C++ development toolbox | 嵌入式 C/C++ 开发工具箱 — FreeRTOS, Keil MDK, ARMCLANG, HardFault triage, state machines, architecture, LVGL patterns, claim fact-checking.",
   "author": {
     "name": "Amethyst Luna",
@@ -8,6 +8,6 @@
   },
   "homepage": "https://github.com/AmethystLuna/embedded-workbench",
   "repository": "https://github.com/AmethystLuna/embedded-workbench",
-  "license": "MIT",
+  "license": "LicenseRef-MITNC-1.0",
   "keywords": ["embedded", "firmware", "c", "cpp", "freertos", "debugging", "keil", "armclang", "cortex-m", "hardfault", "state-machine", "lvgl", "architecture"]
 }

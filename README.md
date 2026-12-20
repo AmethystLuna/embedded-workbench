@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/AmethystLuna/embedded-workbench/actions/workflows/dsh-bundle.yml"><img src="https://github.com/AmethystLuna/embedded-workbench/actions/workflows/dsh-bundle.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.0-red.svg" alt="License: MITNC-1.0"></a>
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/node-%3E%3D20-blue.svg" alt="Node 20+"></a>
   <a href="https://github.com/hashgraph-online/hol-guard"><img src="https://img.shields.io/badge/HOL%20Guard-passing-00a67e" alt="HOL Guard"></a>
   <a href="https://afdian.com/a/amethystluna"><img src="https://img.shields.io/badge/%E7%88%B1%E5%8F%91%E7%94%B5-Afdian-946CE6" alt="在爱发电上赞助"></a>
@@ -278,7 +278,7 @@ bash tests/skill-triggering/run-all.sh
 
 ## 许可证与安全
 
-本项目使用 MIT 许可证，见 [LICENSE](LICENSE)。
+本项目以 MITNC-1.0（MIT + NO CLAUDE）许可证提供源代码，见 [LICENSE](LICENSE)。许可证原文见 [the-shop/mitnc](https://github.com/the-shop/mitnc)。它不是 OSI 认可的开源许可证。
 
 如发现安全漏洞，请**不要**公开创建 issue，应使用 GitHub Security Advisory 或 [SECURITY.md](SECURITY.md) 中的联系方式私下报告。
 
@@ -308,6 +308,6 @@ Superpowers 是通用开发插件。Embedded Workbench 把相同的纪律模式�
 
 ## 赞助
 
-本插件以 MIT 许可证开源。如果它节省了你的时间，可以在[爱发电](https://afdian.com/a/amethystluna)赞助开发。
+本插件以 MITNC-1.0 许可证提供源代码。如果它节省了你的时间，可以在[爱发电](https://afdian.com/a/amethystluna)赞助开发。
 
 赞助完全自愿，不影响许可证，也不改变任何功能。

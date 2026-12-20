@@ -1,6 +1,6 @@
 {
   "name": "embedded-workbench",
-  "version": "0.9.13",
+  "version": "0.9.14",
   "description": "Embedded C/C++ firmware development toolbox — FreeRTOS, ISR, NVM storage, Keil MDK (AC5/AC6), ARMCLANG, HardFault triage, state machines, architecture principles, LVGL patterns, and claim fact-checking.",
   "author": {
     "name": "Amethyst Luna",
@@ -8,7 +8,7 @@
   },
   "homepage": "https://github.com/AmethystLuna/embedded-workbench",
   "repository": "https://github.com/AmethystLuna/embedded-workbench",
-  "license": "MIT",
+  "license": "LicenseRef-MITNC-1.0",
   "keywords": [
     "embedded",
     "firmware",
