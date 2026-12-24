@@ -10,11 +10,11 @@ dsh bundle against the DSH releases listed in `dsh.compatibility.dshReleases`.
 | Item | Value |
 |---|---|
 | Host | Windows 11 (x64), build 19045 |
-| Node.js | v24.17.0 (earlier rounds) · v24.22.3 (rounds of 2026-12-02) |
-| npm | 11.13.0 (earlier rounds) · 11.19.1 (rounds of 2026-12-02) |
+| Node.js | v24.17.0 (earlier rounds) · v24.22.3 (rounds of 2026-12-02) · v24.23.0 (round of 0.4.0-alpha.1) |
+| npm | 11.13.0 (earlier rounds) · 11.19.1 (rounds of 2026-12-02) · 11.21.3 (round of 0.4.0-alpha.1) |
 | pnpm | 11.21.0 |
-| Test date | 2026-09-25 (headless rounds) · 2026-09-29 (live-field round) · 2026-10-05 (headless round for 0.2.1-alpha.1) · 2026-10-09 (headless round for 0.9.2 on 0.2.1-alpha.2) · 2026-10-18 (headless gate round for 0.9.3 on 0.2.1-rc.1 and 0.2.1-rc.2) · 2026-10-24 (headless gate round for 0.9.5 on 0.2.1-rc.3) · 2026-10-27 (headless gate round for 0.9.6 on 0.2.1-rc.4) · 2026-10-31 (headless gate round for 0.9.7 on 0.2.1-rc.5 and 0.2.2-alpha.2) · 2026-11-05 (headless gate round for 0.9.8 on 0.2.2-rc.1 and 0.2.2-alpha.3) · 2026-11-14 (headless gate round for 0.9.9 on 0.2.2-rc.3) · 2026-11-19 (headless round for 0.9.9 on 0.2.2-rc.5) · 2026-12-02 (headless + Web round for 0.9.11 on 0.2.3-alpha.2 and 0.2.3-alpha.3) · 2026-12-14 (headless round for 0.9.13 on 0.3.0-rc.1) · 2026-12-20 (headless round for 0.9.14 on 0.3.0-rc.4) |
-| Package under test | `dsh-embedded-workbench` 0.9.14 (bundle patch `cordis.patch.yml`, entry id `embedded-workbench`) |
+| Test date | 2026-09-25 (headless rounds) · 2026-09-29 (live-field round) · 2026-10-05 (headless round for 0.2.1-alpha.1) · 2026-10-09 (headless round for 0.9.2 on 0.2.1-alpha.2) · 2026-10-18 (headless gate round for 0.9.3 on 0.2.1-rc.1 and 0.2.1-rc.2) · 2026-10-24 (headless gate round for 0.9.5 on 0.2.1-rc.3) · 2026-10-27 (headless gate round for 0.9.6 on 0.2.1-rc.4) · 2026-10-31 (headless gate round for 0.9.7 on 0.2.1-rc.5 and 0.2.2-alpha.2) · 2026-11-05 (headless gate round for 0.9.8 on 0.2.2-rc.1 and 0.2.2-alpha.3) · 2026-11-14 (headless gate round for 0.9.9 on 0.2.2-rc.3) · 2026-11-19 (headless round for 0.9.9 on 0.2.2-rc.5) · 2026-12-02 (headless + Web round for 0.9.11 on 0.2.3-alpha.2 and 0.2.3-alpha.3) · 2026-12-14 (headless round for 0.9.13 on 0.3.0-rc.1) · 2026-12-20 (headless round for 0.9.14 on 0.3.0-rc.4) · 2026-12-24 (headless round for 0.9.15 on 0.4.0-alpha.1) |
+| Package under test | `dsh-embedded-workbench` 0.9.15 (bundle patch `cordis.patch.yml`, entry id `embedded-workbench`) |
 
 ## Method (one disposable profile per version)
 
@@ -152,6 +152,22 @@ The groups are kept apart on purpose and ordered newest first. Each group names 
 version and the dsh releases that round measured. A carried-over row is still declared
 compatible. It was produced by an earlier round's procedure, though, and was not re-run against
 this build, so presenting it as newly verified would overstate the evidence.
+
+### Measured on `0.4.0-alpha.1` (`0.9.15` on 2026-12-24)
+
+| dsh release | install | mount row | skills + locale installed | headless boot | gate entries in session history | second step re-injects | uninstall |
+|---|---|---:|---:|---|---:|---:|---:|
+| 0.4.0-alpha.1 | pass | pass | pass | AUTH-only | not probed (headless round) | not probed | pass (row gone) |
+
+0.4.0-alpha.1 was installed into its own npm prefix under one task scratch root, with Node.js 24.23.0, npm 11.21.3 and pnpm 11.21.0, and a fresh `DSH_HOME`. This package was packed with `npm pack` and installed as a `file:` tarball into a disposable profile created from the headless template; the sibling tarballs for `dsh-logicprobe` and `dsh-model-everything` used the same profile.
+
+The composed tree carried the `embedded-workbench` row with no refusal, and the installed copy shipped its `skills/`, `locale/`, `lib/` and `cordis.patch.yml`. The headless boot with a fake key reached provider authentication and stopped there with no plugin load error.
+
+Offline suites ran against the installed `lib/` with the host dependencies resolved from the alpha prefix: the gate-injection suite passed 16/16 checks, and the client-half suite passed, including the module id, the slot registration and the settings write.
+
+The measured checkout prints `0.9.15`; relative to the prior release it changes the compatibility declaration and peer ranges, moves the development toolchain to `0.4.0-alpha.1`, and records this round. `lib/` is unchanged.
+
+**What it does not establish**: the Web page (no browser round on 0.4.0-alpha.1), the committed session-log shape of the gate (the suite drives the pre-step listener, not a session), and a live model session (the boot stops at AUTH).
 
 ### Measured on `0.3.0-rc.4` (`0.9.14` on 2026-12-20)
 
